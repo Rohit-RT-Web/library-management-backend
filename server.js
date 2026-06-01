@@ -17,7 +17,7 @@ app.use(
       "http://localhost:5500",
     ],
     credentials: true,
-  })
+  }),
 );
 app.use(express.json());
 
@@ -52,9 +52,15 @@ app.listen(PORT, () => {
 async function createDefaultAdmin() {
   try {
     const User = require("./models/User");
-    const existingAdmin = await User.findOne({ email: process.env.ADMIN_EMAIL });
+    const existingAdmin = await User.findOne({
+      email: process.env.ADMIN_EMAIL,
+    });
 
-    if (!existingAdmin && process.env.ADMIN_EMAIL && process.env.ADMIN_PASSWORD) {
+    if (
+      !existingAdmin &&
+      process.env.ADMIN_EMAIL &&
+      process.env.ADMIN_PASSWORD
+    ) {
       await User.create({
         name: "Admin",
         email: process.env.ADMIN_EMAIL,
